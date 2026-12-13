@@ -1,0 +1,165 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e8f5f2, #dce9f8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.registration-container {
+    width: 100%;
+    max-width: 460px;
+}
+
+.registration-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.registration-header h1 {
+    color: #087f70;
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.registration-header p {
+    color: #52616b;
+    font-size: 15px;
+}
+
+.registration-form {
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.09);
+}
+
+.registration-form h2 {
+    color: #263746;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #77838d;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 7px;
+    margin-top: 17px;
+    color: #34495e;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5dce2;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+form input:focus {
+    border-color: #087f70;
+    box-shadow: 0 0 0 2px rgba(8, 127, 112, 0.1);
+}
+
+form button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 13px;
+    background: #087f70;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #06675c;
+}
+
+.login-text {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #66727c;
+}
+
+.login-text a {
+    color: #087f70;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.message {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.message.success {
+    background: #dff5e7;
+    color: #176b38;
+}
+
+.message.error {
+    background: #fde5e5;
+    color: #a12626;
+}
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+    color: #75818a;
+    font-size: 12px;
+}
+
+/* Patient Dashboard */
+
+.dashboard-welcome {
+    background: #e8f5f2;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.dashboard-welcome h3 {
+    color: #087f70;
+    margin-bottom: 12px;
+}
+
+.dashboard-welcome p {
+    color: #52616b;
+    font-size: 14px;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.dashboard-actions {
+    margin-top: 20px;
+}
+
+.dashboard-actions button:disabled {
+    background: #9aaba8;
+    cursor: not-allowed;
+}

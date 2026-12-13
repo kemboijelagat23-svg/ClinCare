@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | ClinicCare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="registration-container">
+
+        <div class="registration-header">
+            <h1>ClinicCare</h1>
+            <p>Your Health, Our Priority</p>
+        </div>
+
+        <div class="registration-form">
+            <h2>Patient Dashboard</h2>
+
+            <p class="subtitle">
+                Welcome, {{ patient_name }}!
+            </p>
+
+            <div class="dashboard-welcome">
+                <h3>Your ClinicCare Account</h3>
+                <p>You have successfully logged in.</p>
+                <p>Manage your healthcare journey with ClinicCare.</p>
+            </div>
+
+            <div class="dashboard-actions">
+                <button type="button" disabled>
+                    Book an Appointment (Coming Soon)
+                </button>
+            </div>
+
+            <p class="login-text">
+                <a href="{{ url_for('logout') }}">Logout</a>
+            </p>
+        </div>
+
+        <footer>
+            © 2026 ClinicCare. All rights reserved.
+        </footer>
+
+    </div>
+
+</body>
+</html>
