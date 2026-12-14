@@ -1,12 +1,22 @@
 
-from flask import Flask, render_template, request, redirect, url_for, flash, session
+import os
+import re
 import sqlite3
 from pathlib import Path
 from functools import wraps
+
+from flask import (
+    Flask, render_template, request, redirect,
+    url_for, flash, session
+)
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
-app.secret_key = "cliniccare-registration-secret-key"
+
+app.secret_key = os.environ.get(
+    "SECRET_KEY",
+    "cliniccare-development-key"
+)
 
 DATABASE = Path(__file__).parent / "cliniccare.db"
 
@@ -40,6 +50,7 @@ def login_required(route_function):
         if "patient_id" not in session:
             flash("Please log in first.", "error")
             return redirect(url_for("login"))
+
         return route_function(*args, **kwargs)
 
     return wrapper
@@ -49,6 +60,7 @@ def login_required(route_function):
 def home():
     if "patient_id" in session:
         return redirect(url_for("dashboard"))
+
     return redirect(url_for("register"))
 
 
@@ -59,12 +71,17 @@ def register():
         email = request.form.get("email", "").strip().lower()
         phone = request.form.get("phone", "").strip()
         password = request.form.get("password", "")
+        confirm_password = request.form.get("confirm_password", "")
 
-        if not all([full_name, email, phone, password]):
+        if not all([full_name, email, phone, password, confirm_password]):
             flash("Please fill in all fields.", "error")
             return redirect(url_for("register"))
 
-        if "@" not in email or "." not in email:
+        if password != confirm_password:
+            flash("Passwords do not match.", "error")
+            return redirect(url_for("register"))
+
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
             flash("Please enter a valid email address.", "error")
             return redirect(url_for("register"))
 
@@ -103,10 +120,12 @@ def login():
         password = request.form.get("password", "")
 
         connection = get_db_connection()
+
         patient = connection.execute(
             "SELECT * FROM patients WHERE email = ?",
             (email,)
         ).fetchone()
+
         connection.close()
 
         if patient and check_password_hash(patient["password"], password):
